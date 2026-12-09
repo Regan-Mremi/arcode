@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f45a12" />
+  <meta name="description" content="Welcome to Amell. Explore our menu, share feedback, leave a review and connect with us." />
+  <title>Amell | Guest Hub</title>
+  <style>
+    :root {
+      --orange: #f45a12;
+      --orange-dark: #d94708;
+      --cream: #fff8f1;
+      --ink: #24211f;
+      --muted: #77716c;
+      --line: #f0e7df;
+      --card: rgba(255,255,255,.92);
+      --shadow: 0 16px 42px rgba(71, 42, 23, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 90% 4%, rgba(244,90,18,.13), transparent 28rem),
+        linear-gradient(180deg, #fffaf5 0%, #fff4e9 100%);
+    }
+    button, a, input, textarea { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(100% - 32px, 520px); margin: 0 auto; padding: 24px 0 34px; }
+    .topline { display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.13em; font-size:13px; }
+    .brand-mark {
+      width:38px; height:38px; border-radius:13px; display:grid; place-items:center;
+      background:var(--orange); color:white; box-shadow:0 7px 18px rgba(244,90,18,.24);
+    }
+    .brand-mark svg { width:23px; height:23px; }
+    .pill { color:#8d5a3d; background:#ffeadb; border:1px solid #ffddc8; border-radius:999px; padding:8px 12px; font-size:11px; font-weight:700; letter-spacing:.04em; }
+    .hero {
+      position:relative; overflow:hidden; border-radius:28px; padding:29px 25px 27px;
+      color:white; background:linear-gradient(135deg, #f45a12 0%, #fa7b2f 58%, #ff9b58 100%);
+      box-shadow:0 18px 38px rgba(218,79,14,.2);
+    }
+    .hero:before, .hero:after { content:""; position:absolute; border:1px solid rgba(255,255,255,.18); border-radius:50%; }
+    .hero:before { width:220px; height:220px; right:-90px; top:-115px; }
+    .hero:after { width:160px; height:160px; right:-44px; top:-85px; }
+    .eyebrow { position:relative; z-index:1; text-transform:uppercase; font-size:10px; font-weight:800; letter-spacing:.2em; opacity:.85; }
+    h1 { position:relative; z-index:1; margin:11px 0 8px; font-family:Georgia, "Times New Roman", serif; font-size:clamp(36px, 10vw, 48px); line-height:1; letter-spacing:-.04em; }
+    .hero p { position:relative; z-index:1; max-width:330px; margin:0; color:rgba(255,255,255,.92); font-size:14px; line-height:1.65; }
+    .hero-foot { position:relative; z-index:1; display:flex; align-items:center; gap:8px; margin-top:22px; font-size:11px; font-weight:700; color:rgba(255,255,255,.9); }
+    .live-dot { width:7px; height:7px; border-radius:50%; background:#fff; box-shadow:0 0 0 4px rgba(255,255,255,.18); }
+    .section-heading { display:flex; justify-content:space-between; align-items:end; margin:28px 2px 13px; }
+    .section-heading h2 { margin:0; font-size:18px; letter-spacing:-.03em; }
+    .section-heading span { color:var(--muted); font-size:11px; }
+    .actions { display:grid; gap:11px; }
+    .action {
+      display:flex; align-items:center; gap:14px; width:100%; padding:15px 16px;
+      border:1px solid rgba(240,231,223,.95); border-radius:19px; background:var(--card);
+      box-shadow:0 7px 20px rgba(71,42,23,.045); text-align:left; cursor:pointer;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .action:hover { transform:translateY(-2px); box-shadow:var(--shadow); border-color:#ffd1b6; }
+    .icon {
+      flex:0 0 47px; width:47px; height:47px; display:grid; place-items:center;
+      border-radius:15px; background:#fff0e5; color:var(--orange);
+    }
+    .icon svg { width:23px; height:23px; }
+    .action-copy { min-width:0; flex:1; }
+    .action-copy strong { display:block; font-size:14px; font-weight:750; }
+    .action-copy small { display:block; margin-top:4px; color:var(--muted); font-size:11px; line-height:1.4; }
+    .arrow { color:#a69b92; font-size:21px; padding-left:5px; }
+    .social-row { display:grid; grid-template-columns:1fr 1fr; gap:11px; margin-top:11px; }
+    .social-card {
+      display:flex; align-items:center; gap:10px; padding:14px 12px; border:1px solid var(--line);
+      border-radius:17px; background:rgba(255,255,255,.8); font-size:12px; font-weight:750;
+    }
+    .social-card .icon { width:38px; height:38px; flex-basis:38px; border-radius:12px; }
+    .note { margin:22px 5px 0; text-align:center; color:#8a817a; font-size:11px; line-height:1.6; }
+    .footer { margin-top:22px; padding-top:17px; border-top:1px solid rgba(224,210,198,.7); text-align:center; color:#9a9088; font-size:10px; letter-spacing:.08em; }
+    .footer strong { color:#725443; }
+    .modal-backdrop { position:fixed; inset:0; z-index:5; display:none; align-items:flex-end; justify-content:center; padding:16px; background:rgba(35,25,19,.48); backdrop-filter:blur(5px); }
+    .modal-backdrop.show { display:flex; }
+    .modal { width:min(100%, 480px); padding:23px; border-radius:25px; background:#fffaf6; box-shadow:0 20px 70px rgba(0,0,0,.2); animation:rise .2s ease-out; }
+    @keyframes rise { from { transform:translateY(18px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+    .modal-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:7px; }
+    .modal h3 { margin:0; font-size:21px; letter-spacing:-.03em; }
+    .close { border:0; width:34px; height:34px; border-radius:50%; background:#f4e9df; cursor:pointer; font-size:20px; color:#6e6259; }
+    .modal p { margin:0 0 17px; color:var(--muted); font-size:12px; line-height:1.5; }
+    label { display:block; margin:12px 0 6px; font-size:11px; font-weight:750; color:#51463f; }
+    input, textarea { width:100%; border:1px solid #e9ddd3; border-radius:13px; padding:12px 13px; outline:none; background:white; color:var(--ink); font-size:13px; }
+    input:focus, textarea:focus { border-color:var(--orange); box-shadow:0 0 0 3px rgba(244,90,18,.1); }
+    textarea { min-height:115px; resize:vertical; }
+    .submit { width:100%; margin-top:15px; border:0; border-radius:14px; padding:14px; color:white; background:var(--orange); font-weight:800; cursor:pointer; }
+    .submit:hover { background:var(--orange-dark); }
+    .form-status { min-height:17px; margin-top:9px; color:#8b4c2b; font-size:11px; line-height:1.4; }
+    @media (min-width:600px) { .page { padding-top:36px; } .modal-backdrop { align-items:center; } }
+    @media (prefers-reduced-motion:reduce) { *, *:before, *:after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline">
+      <div class="brand">
+       
+        AMELL IN DAR
+      </div>
+      <span class="pill">WELCOME TO AMELL</span>
+    </div>
+
+    <section class="hero">
+      <div class="eyebrow">Good food · Good moments</div>
+      <h1>Welcome to<br>Amell.</h1>
+      <p>We're happy you're here. Explore our menu, share your experience and stay connected with us.</p>
+      <div class="hero-foot"><span class="live-dot"></span> YOUR TABLE, YOUR EXPERIENCE</div>
+    </section>
+
+    <div class="section-heading">
+      <h2>Make yourself at home</h2>
+      <span>Choose an option</span>
+    </div>
+
+    <section class="actions" aria-label="Guest options">
+      <a class="action" id="reviewLink" href="#" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="action-copy"><strong>Leave us a Google review</strong><small>Your feedback helps more people discover Amell.</small></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="action" id="menuLink" href="#" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 4.5h11.5A2.5 2.5 0 0 1 19 7v13H7.5A2.5 2.5 0 0 1 5 17.5v-13Z" stroke="currentColor" stroke-width="1.8"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H19M9 8h6M9 11h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span class="action-copy"><strong>Explore our menu</strong><small>Discover the food and drinks waiting for you.</small></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <button class="action" id="suggestionButton" type="button">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-3.5 2v-5A7.5 7.5 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 11.5h8M8 8.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span class="action-copy"><strong>Share a suggestion</strong><small>Tell us how we can make your next visit even better.</small></span>
+        <span class="arrow">›</span>
+      </button>
+    </section>
+
+    <div class="section-heading">
+      <h2>Stay connected</h2>
+      <span>Find us online</span>
+    </div>
+    <div class="social-row">
+      <a class="social-card" id="instagramLink" href="#" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.7" r="1" fill="currentColor"/></svg>
+        </span>
+        Instagram <span class="arrow">↗</span>
+      </a>
+      <a class="social-card" id="contactLink" href="#" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20l.9-4.8a8.4 8.4 0 1 1 16.6-3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 8.5c.5 2.7 2.3 4.5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        Contact us <span class="arrow">↗</span>
+      </a>
+    </div>
+
+    <p class="note">Thank you for choosing Amell. We hope your time with us is a good one.</p>
+    <footer class="footer">MADE WITH CARE · <strong>AMELL</strong></footer>
+  </main>
+
+  <div class="modal-backdrop" id="suggestionModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-top">
+        <h3 id="modalTitle">Send us a suggestion</h3>
+        <button class="close" id="closeModal" type="button" aria-label="Close">×</button>
+      </div>
+      <p>Your thoughts matter to us. Leave a note for the Amell team.</p>
+      <form id="suggestionForm">
+        <label for="guestName">Your name (optional)</label>
+        <input id="guestName" name="name" type="text" placeholder="How should we address you?" maxlength="80" />
+        <label for="guestMessage">Your suggestion</label>
+        <textarea id="guestMessage" name="message" placeholder="Tell us what you think..." required maxlength="2000"></textarea>
+        <button class="submit" type="submit">Send suggestion</button>
+        <div class="form-status" id="formStatus" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /*
+      AMELL SETUP: Replace the example values below with your real links.
+      For suggestions, create a free form at https://formspree.io and paste
+      its endpoint into suggestionEndpoint. Example: https://formspree.io/f/abcdwxyz
+    */
+    const AMELL_CONFIG = {
+      googleReviewUrl: "https://www.google.com/search?sca_esv=5a6c3cab8c894bb0&rlz=1C5AJCO_enTZ1203TZ1203&sxsrf=AKL5yDh-EjmvXXB59-uQQXThxvRPy21iDA:1796827961714&q=amell+in+dar&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95c0UGnV1G9qbQK5xRxpPY_vXShrVpvTj_HhYhT8LjZPzxO6FrFFlbA4nP4hZVJ78hSp1nbMspTkFx8_-WLz6A36ZqmW3l&uds=AE2AFgaxKANeDAjn-RbAtY6yXwet44bHr432aA8DwNLyd_8GGnbL4wZgy2jCA0omwXSANjBOVarY06TdQqSzFdcC-8p4gZrZXRHNmeOPVNBV3VsnT_JSqaM&sa=X&sqi=2&ved=2ahUKEwjcloXjycaYAxV2T0EAHWHMHZ4QrrQLegQIOhAA&biw=1319&bih=676&dpr=2",
+      menuUrl: "https://amell-app.vercel.app",
+      instagramUrl: "https://www.instagram.com/amell_dar/?hl=en",
+      contactUrl: "https://wa.me/+255679770888",
+      suggestionEndpoint: ""
+    };
+
+    const setLink = (id, url) => {
+      const element = document.getElementById(id);
+      if (url && !url.includes("YOUR_") && !url.includes("YOUR-")) {
+        element.href = url;
+      } else {
+        element.addEventListener("click", (event) => {
+          event.preventDefault();
+          alert("This link has not been configured yet. Add the correct Amell link in AMELL_CONFIG inside index.html.");
+        });
+      }
+    };
+
+    setLink("reviewLink", AMELL_CONFIG.googleReviewUrl);
+    setLink("menuLink", AMELL_CONFIG.menuUrl);
+    setLink("instagramLink", AMELL_CONFIG.instagramUrl);
+    setLink("contactLink", AMELL_CONFIG.contactUrl);
+
+    const modal = document.getElementById("suggestionModal");
+    const openModal = () => {
+      modal.classList.add("show");
+      document.getElementById("guestMessage").focus();
+    };
+    const closeModal = () => modal.classList.remove("show");
+    document.getElementById("suggestionButton").addEventListener("click", openModal);
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeModal(); });
+
+    document.getElementById("suggestionForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const status = document.getElementById("formStatus");
+      const name = document.getElementById("guestName").value.trim();
+      const message = document.getElementById("guestMessage").value.trim();
+      if (!message) return;
+      if (!AMELL_CONFIG.suggestionEndpoint) {
+        status.textContent = "The suggestion form is ready,.";
+        return;
+      }
+      status.textContent = "Sending...";
+      try {
+        const response = await fetch(AMELL_CONFIG.suggestionEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({ name: name || "Guest", message, source: "Amell Guest Hub" })
+        });
+        if (!response.ok) throw new Error("Submission failed");
+        status.textContent = "Thank you! Your suggestion has been sent to the Amell team.";
+        event.target.reset();
+      } catch (error) {
+        status.textContent = "Sorry, we couldn't send that just now. Please try again in a moment.";
+      }
+    });
+  </script>
+</body>
+</html>
